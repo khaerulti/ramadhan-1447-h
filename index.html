@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadhan Karem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Tangerine', cursive;
+    background:#000;
+    overflow:hidden;
+}
+
+/* SECTION */
+section{
+    position:relative;
+    width:100%;
+    height:100svh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        to bottom,
+        #ffe75f 0%,
+        #c67020 45%,
+        #a2153b 100%
+    );
+    overflow:hidden;
+}
+
+/* OVERLAY BAWAH */
+section::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:35%;
+    background:linear-gradient(to top, rgba(0,0,0,.35), transparent);
+    z-index:1;
+}
+
+/* CANVAS */
+canvas{
+    position:absolute;
+    inset:0;
+    z-index:0;
+}
+
+/* TEXT */
+.text{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:20px;
+    pointer-events:none;
+}
+
+.text h2{
+    color:#fff;
+    font-size:clamp(48px,10vw,160px);
+    text-shadow:0 10px 20px rgba(0,0,0,.45);
+}
+
+.text h2 span{
+    display:block;
+    margin-top:12px;
+    font-size:clamp(16px,4vw,32px);
+    font-family:sans-serif;
+    font-weight:600;
+}
+
+/* ORNAMEN BULAN */
+.text h2::before{
+    content:'';
+    position:absolute;
+    top:-50px;
+    left:-90px;
+    width:170px;
+    height:170px;
+    border-left:16px solid #fff;
+    border-radius:70%;
+    transform:rotate(-30deg);
+    opacity:.8;
+}
+
+/* MASJID */
+.mubarek{
+    position:absolute;
+    bottom:-10PX;
+    left:0;
+    width:100%;
+    height:55vh;
+    min-height:420px;
+    max-height:560px;
+    isolation:isolate;
+
+    background-image:url("https://cdn.pixabay.com/photo/2018/02/18/20/43/mosque-3163479_960_720.png");
+    background-repeat:repeat-x;
+    background-position:bottom center;
+    background-size:900px auto;
+
+    animation:masjidKiri 80s linear infinite;
+    z-index:2;
+    pointer-events:none;
+
+    filter:
+        drop-shadow(0 -8px 12px rgba(0,0,0,.45))
+        drop-shadow(0 -25px 35px rgba(0,0,0,.25));
+}
+
+/* MASJID BELAKANG – KE KANAN (OPACITY 0.5) */
+.mubarek::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background-image:url("https://cdn.pixabay.com/photo/2018/02/18/20/43/mosque-3163479_960_720.png");
+    background-repeat:repeat-x;
+    background-position:bottom;
+    background-size:900px auto;
+
+    opacity:0.2;
+    animation:masjidKanan 60s linear infinite;
+
+    z-index:4;
+}
+
+/* BAYANGAN TANAH */
+.mubarek::after{
+    content:'';
+    position:absolute;
+    bottom:-8%;
+    left:50%;
+    transform:translateX(-50%);
+    width:140%;
+    height:26%;
+    background:radial-gradient(
+        ellipse at center,
+        rgba(0,0,0,.5),
+        transparent 70%
+    );
+    filter:blur(4px);
+    animation:bayanganNafas 14s ease-in-out infinite;
+    z-index:5;
+}
+
+/* ANIMATIONS */
+@keyframes masjidKiri{
+    from{background-position:0px bottom;}
+    to{background-position:-2400px bottom;}
+}
+
+@keyframes masjidKanan{
+    from{background-position:-2400px bottom;}
+    to{background-position:0 bottom;}
+}
+
+@keyframes bayanganNafas{
+    0%,100%{
+        transform:translateX(-50%) scale(1.1);
+        opacity:.55;
+    }
+    50%{
+        transform:translateX(-50%) scale(0.9);
+        opacity:.3;
+    }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .text h2::before{
+        display: none;
+}
+}
+
+* {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+
+/* body {
+	background: rgb(67,53,89);
+	background: -moz-radial-gradient(circle, rgba(67,53,89,1) 0%, rgba(28,14,62,1) 100%);
+	background: -webkit-radial-gradient(circle, rgba(67,53,89,1) 0%, rgba(28,14,62,1) 100%);
+	background: radial-gradient(circle, rgba(67,53,89,1) 0%, rgba(28,14,62,1) 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#433559",endColorstr="#1c0e3e",GradientType=1);
+} */
+
+.container {
+	min-height: 100vh;
+	display:flexbox;
+	justify-content: center;
+	align-items: center;
+}
+
+.container svg {
+	height:70vh;
+	max-width: 250px;
+}
+.container svg path {
+    stroke: #ffffff !important;
+    fill: none !important;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+}
+
+
+path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+    
+}
+
+.txt1 {
+  animation: dash 5s linear forwards;
+}
+
+.txt2 {
+  animation: dash 8s linear 1s forwards;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+
+/* RESET RINGAN */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ALERT WELCOME */
+.alert-box {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #111, #000);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.6s ease;
+  text-align: center;
+}
+
+.alert-box p {
+  font-size: 18px;
+  margin-bottom: 15px;
+  opacity: 0.9;
+  
+  
+}
+
+.alert-box button {
+  padding: 12px 26px;
+  border: none;
+  background: linear-gradient(135deg, #00ffaa, #00ccff);
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.alert-box button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffaa;
+}
+
+/* FOOTER AUDIO */
+.audio-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  z-index: 999;
+  box-shadow: 0 -5px 25px rgba(0, 255, 170, 0.08);
+}
+
+/* TOMBOL PLAY PAUSE */
+.audio-footer button {
+  background: transparent;
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+  padding: 8px 22px;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.audio-footer button:hover {
+  background: #00ffaa;
+  color: #000;
+  box-shadow: 0 0 15px #00ffaa;
+}
+
+/* TEKS INFO (OPSIONAL) */
+.audio-footer::before {
+  content: "🎵";
+  position: absolute;
+  left: 20px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+  
+
+
+<section>
+    <canvas id="canvas"></canvas>
+
+    <div class="text">
+        <div class="container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 243.91 300.08">
+              <defs>
+                <style>.cls-1,.cls-2,.cls-3,.cls-4,.cls-5,.cls-6{fill:none;stroke-linecap:round;stroke-linejoin:round;}.cls-1,.cls-2,.cls-3,.cls-4{stroke:#ffd970;}.cls-1{stroke-width:10px;}.cls-2{stroke-width:5px;}.cls-3{stroke-width:10.21px;}.cls-4{stroke-width:5.11px;}.cls-5,.cls-6{stroke:#ffa494;}.cls-5{stroke-width:4.18px;}.cls-6{stroke-width:2.79px;}</style></defs>
+              <g id="Layer_2" data-name="Layer 2">
+                <g id="Layer_1-2" data-name="Layer 1">
+                  <path class="cls-1 txt1" d="M231.36,41.58c1.44,8.13,2.88,16.37,2.15,24.59S229.58,82.73,223.2,88s-16.28,6.55-22.93,1.65"/>
+                  <path class="cls-1 txt1" d="M196.82,52.87c-2.63-5,2.94-11.41,8.57-10.94s9.89,5.74,11.15,11.25,0,11.51-3.86,15.45-10.63,5.07-15.17,1.9S192,59.86,196.06,56.12a186.87,186.87,0,0,1-69.19,22.05c-4.8.54-10.25.69-13.75-2.63-5.47-5.2-2.17-14.42,2.19-20.59a93.06,93.06,0,0,1,31.76-28.12c4.21-2.27,8.75-4.24,13.53-4.29s9.84,2.22,11.89,6.54c1.87,4,.85,8.81-1.57,12.46s-6,6.32-9.66,8.78A180.41,180.41,0,0,1,104.2,75.84c-8.34,2.09-18.64,3-24.09-3.67-3.49-4.27-3.69-10.26-3.73-15.77L76,5"/>
+                  <path class="cls-1 txt1" d="M64,52.29A31.49,31.49,0,0,1,50.8,85a30.23,30.23,0,0,1-20.34,4.6A29.89,29.89,0,0,1,6.24,68.25a29.91,29.91,0,0,1,10.28-30.6,29.92,29.92,0,0,1,32.2-2.4"/>
+                  <path class="cls-2 txt1" d="M32.25,48.48c3-1.75,7.48,1.17,7.09,4.64s-5.39,5.32-8,3"/>
+                  <path class="cls-2 txt1" d="M128.69,11.26a7,7,0,0,1,4.69,3.9c.73,2-.16,4.58-2.17,5.22s-4.42-1.65-3.52-3.55"/>
+                  <path class="cls-3 txt1" d="M183.52,93.58c-4.2,2-5.22,7.8-2.83,11.64s7.21,5.81,11.87,6.15,9.29-.67,13.89-1.47c7.27-1.27,15-2,21.83.79s12.12,10,10.09,16.86c-1.9,6.36-9,9.81-15.61,11.72a90.81,90.81,0,0,1-68.65-7.78c9.39,6.42,12.19,20.18,6,29.51s-20.37,12.75-30.42,7.33"/>
+                  <path class="cls-3 txt1" d="M125.51,122.74c5.51,1.43,6.41,7.83,2.93,11.47s-9.48,5.1-15.13,6.14a225.2,225.2,0,0,1-81.69-.24c-5.29-1-10.67-2.25-15-4.85S9.18,128.43,10,124.2c1.07-5.72,10.29-9.49,16.81-6.79s7.68,10.94,2,14.59c-6.17,3.94-16.77,2.2-21.59,7.18-3.64,3.76-1.72,9.11.35,13.55L25.77,192"/>
+                  <path class="cls-4 txt1" d="M112.53,165.36a5.38,5.38,0,0,1-7.5,1.13,4.88,4.88,0,0,1,0-7.28,5.37,5.37,0,0,1,7.51,1.09"/>
+                  <path class="cls-4 txt1" d="M95.92,167.83a6,6,0,0,1-8.85.28,5.46,5.46,0,0,1,2.18-8.23c3.16-1.26,7.25,1.05,7.64,4.31"/>
+                  <path class="cls-5 txt2" d="M215.47,231.87a76.61,76.61,0,0,1,12.27,19.72c1.36,3.18,2.17,7.54-.78,9.48a5.83,5.83,0,0,1-5.91-.19,16.39,16.39,0,0,1-4.38-4.25l-13.34-16.7c4.48,4.89,9,9.86,11.94,15.75s4.07,12.91,1.54,19-9.41,10.59-16,9.3A12.27,12.27,0,0,1,191,273.17a12.14,12.14,0,0,1,8.21-11.92"/>
+                  <path class="cls-5 txt2" d="M213.15,237a131.06,131.06,0,0,0,26-19.26"/>
+                  <path class="cls-5 txt2" d="M183.56,240c-2.27.14-4.65.33-6.58,1.49s-3.19,3.67-2.15,5.63c.94,1.79,3.28,2.37,5.35,2.63a48.15,48.15,0,0,0,13.19-.22A34.23,34.23,0,0,0,171.3,262.8l-14.88-34.54"/>
+                  <path class="cls-5 txt2" d="M155.08,261.8a6.32,6.32,0,0,1-1.21-6.45c1-2.1,3.95-3.27,5.91-2s1.94,4.32.58,6.23-3.59,3-5.71,4.12-4.32,2.35-5.42,4.41c-1.47,2.74-.6,6,.29,9l6.13,20.26"/>
+                  <path class="cls-5 txt2" d="M139.15,260.31a8.52,8.52,0,0,1-7.33,0c-2.22-1.19-3.57-3.93-2.67-6.23s4.26-3.43,6.22-1.86a5.78,5.78,0,0,1,1.74,4.38c.49,8.8-5.69,17.55-14.36,20.34"/>
+                  <path class="cls-5 txt2" d="M110.9,225.66l13.48,38.94"/>
+                  <path class="cls-5 txt2" d="M112.91,213.16c-1.82-.42-3.76-.84-5.54-.27s-3.2,2.56-2.41,4.2,2.74,1.89,4.45,1.89,3.63-.12,4.94.94a11.91,11.91,0,0,0-9.14,3.41"/>
+                  <path class="cls-5 txt2" d="M107.34,244.52a15.17,15.17,0,0,1,6.25,12c0,2-.79,4.47-2.85,4.91s-3.62-1.17-4.9-2.61l-8.1-9.06c1.37,1.66,2.78,3.4,3.24,5.48s-.36,4.57-2.39,5.39-4.32-.3-5.75-1.86-2.28-3.54-3.55-5.23-3.24-3.16-5.39-2.93a4.91,4.91,0,0,0-3.9,3.22A8.14,8.14,0,0,0,80,259c.56,1.94,2,4.05,4.14,3.9,2.27-.17,3.37-3,2.66-5.1a6.15,6.15,0,0,0-11.52-.08c-.8,2.22-.16,4.64.48,6.9L85.22,298"/>
+                  <path class="cls-6 txt2" d="M103.23,235.88a2.12,2.12,0,0,1,2.6-1.35,2,2,0,0,1,1.2,2.61,2.12,2.12,0,0,1-2.78,1"/>
+                  <path class="cls-6 txt2" d="M94.44,240a1.43,1.43,0,0,1,1.13-1.93,2.62,2.62,0,0,1,2.34,1,2.82,2.82,0,0,1,.22,3.57c-.85,1-2.85.84-3.27-.39"/>
+                  <path class="cls-6 txt2" d="M88.3,241.6a1.46,1.46,0,0,1,1.14-1.82,2.27,2.27,0,0,1,2.18.88,2.86,2.86,0,0,1,.31,3.08,3.08,3.08,0,0,1-2.76,1.59"/>
+                  <path class="cls-5 txt2" d="M53.87,238.92a4.1,4.1,0,0,1,1.3,4.62A9.09,9.09,0,0,1,52,247.59a25.38,25.38,0,0,1-18.45,5.53l31.14,4.07L41,260.45c-4.56.63-9.23,1.25-13.74.38s-8.94-3.55-10.54-7.72a12.15,12.15,0,0,1,1.91,4.68,4.17,4.17,0,0,1-2.09,4.3,4.53,4.53,0,0,1-4.27-.57,12.65,12.65,0,0,1-3-3.23,93.47,93.47,0,0,1,8.28,11.37,27.89,27.89,0,0,1,4.17,9.66,11.68,11.68,0,0,1-2.49,9.89c-2.42,2.62-6.79,3.64-9.86,1.75"/>
+                  <path class="cls-6 txt2" d="M22.38,267.7A3.37,3.37,0,0,1,26,266a2.44,2.44,0,0,1,1.73,3.23,2.1,2.1,0,0,1-3.48.2"/>
+                  <path class="cls-6 txt2" d="M30.69,266.61a2.46,2.46,0,0,1,3.52-.16,2.26,2.26,0,0,1-.44,3.37,2.45,2.45,0,0,1-3.37-1"/>
+                  <path class="cls-6 txt2" d="M36.31,244.34a4.59,4.59,0,0,1,3.55.84,2.34,2.34,0,0,1,.39,3.25c-.84.9-2.76.5-2.9-.71"/>
+                  <path class="cls-6 txt2" d="M59.15,245.7a2.49,2.49,0,0,1,2.51,1.78,2,2,0,0,1-1.74,2.35,1.71,1.71,0,0,1-1.72-2.18"/>
+                </g>
+               </g>
+            </svg>
+             <h2>
+                <span style="margin-top: -100px; justify-content: center; align-items: center; border: #fafafa 1px solid;padding: 20px;">
+                    Marhaban Ya Ramadan 1447 H
+Semoga Ramadan ini menjadi momentum untuk memperbaiki diri dan memperbanyak amal kebaikan.
+                </span>
+            </h2>
+          </div>
+         
+    
+    </div>
+
+    <div class="mubarek"></div>
+</section>
+<!-- ALERT AWAL -->
+<div id="welcomeAlert" class="alert-box">
+  <p>🎧 Selamat datang Bulan Suci Ramadhan ! Klik masuk untuk memutar musik.</p>
+  <p>Khaerul</p>
+  <button onclick="startAudio()">Masuk</button>
+  
+</div>
+
+<!-- FOOTER AUDIO -->
+<footer class="audio-footer">
+  <button id="playPauseBtn">⏸ Pause</button>
+
+  <audio id="bgAudio" loop></audio>
+</footer>
+<script src="js.js"></script>
+
+
+
+</body>
+</html>
